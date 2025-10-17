@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CavrixCore — Web App + Admin Panel
 
 A fully animated, luxury-minimal web application for CavrixCore featuring an interactive neural particle effects, comprehensive admin panel, and modern design system.
@@ -266,3 +267,7 @@ Applied changes:
 3. npm run build
 4. npm run start:prod
 
+=======
+# CAVRIXCORE
+FOR BACKEND 
+>>>>>>> 6c1ce5daf44c7ff22adf2df56010bdbab041fea3
