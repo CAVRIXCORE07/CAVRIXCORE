@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard - S. Sadaf Tuition Classes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="assets/sadaf_logo.png" alt="Logo" height="48" class="me-2">
+      <div class="d-none d-lg-block"><strong>S. Sadaf Tuition Classes</strong></div>
+    </a>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <h2>Admin Dashboard</h2>
+  <p class="text-muted">Use the forms below to upload content to the site.</p>
+
+  <div id="loginBox" class="card p-3 mb-4">
+    <h5>Admin Login</h5>
+    <div class="row g-2">
+      <div class="col-md-6">
+        <input id="adminPass" class="form-control" placeholder="Enter admin password" />
+      </div>
+      <div class="col-auto">
+        <button id="loginBtn" class="btn btn-primary">Login</button>
+      </div>
+      <div class="col-12">
+        <small class="text-muted">Default password: <code>sadafadmin2025</code> — change via environment variable on server.</small>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminArea" style="display:none;">
+    <div class="mb-2 text-end"><button id="logoutBtn" class="btn btn-sm btn-outline-secondary">Logout</button></div>
+
+    <div class="card p-3 mb-4">
+      <h5>Upload Quiz (JSON or file)</h5>
+      <div class="mb-2">
+        <textarea id="quizJson" class="form-control" rows="6" placeholder='Paste quiz JSON here (optional)'></textarea>
+      </div>
+      <div class="mb-2">
+        <input type="file" id="quizFile" class="form-control" />
+      </div>
+      <button id="uploadQuizBtn" class="btn btn-success">Upload Quiz</button>
+      <div id="quizMsg" class="mt-2"></div>
+    </div>
+
+    <div class="card p-3 mb-4">
+      <h5>Upload Notes (PDF / DOCX)</h5>
+      <input type="file" id="noteFile" class="form-control mb-2" />
+      <button id="uploadNoteBtn" class="btn btn-success">Upload Note</button>
+      <div id="noteMsg" class="mt-2"></div>
+    </div>
+
+    <div class="card p-3 mb-4">
+      <h5>Upload Gallery Images</h5>
+      <input type="file" id="galleryFiles" class="form-control mb-2" multiple accept="image/*" />
+      <button id="uploadGalleryBtn" class="btn btn-success">Upload Images</button>
+      <div id="galleryMsg" class="mt-2"></div>
+    </div>
+
+    <div class="card p-3 mb-4">
+      <h5>Upload Testimonial</h5>
+      <input id="testimonialName" class="form-control mb-2" placeholder="Name" />
+      <textarea id="testimonialText" class="form-control mb-2" rows="3" placeholder="Testimonial text"></textarea>
+      <input type="file" id="testimonialImage" class="form-control mb-2" accept="image/*" />
+      <button id="uploadTestimonialBtn" class="btn btn-success">Upload Testimonial</button>
+      <div id="testimonialMsg" class="mt-2"></div>
+    </div>
+
+    <div class="card p-3 mb-4">
+      <h5>Existing Content</h5>
+      <button id="refreshContent" class="btn btn-outline-primary mb-2">Refresh Lists</button>
+      <div id="lists"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-light py-4">
+  <div class="container text-center small">© 2025 S. Sadaf Tuition Classes</div>
+</footer>
+
+<script>
+// Helper HTTP with token
+let adminToken = localStorage.getItem('adminToken') || null;
+function setMsg(id, msg, ok=true){ const el=document.getElementById(id); el.innerText=msg; el.style.color= ok? 'green':'red'; }
+function apiFetch(path, opts={}) {
+  opts.headers = opts.headers || {};
+  if (adminToken) opts.headers['x-admin-token'] = adminToken;
+  return fetch(path, opts).then(r=>r.json());
+}
+
+// Login
+document.getElementById('loginBtn').addEventListener('click', async ()=>{
+  const pw = document.getElementById('adminPass').value;
+  if (!pw) return alert('Enter password');
+  const res = await fetch('/api/admin/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password: pw })});
+  const data = await res.json();
+  if (data.token) { adminToken = data.token; localStorage.setItem('adminToken', adminToken); document.getElementById('adminArea').style.display='block'; document.getElementById('loginBox').style.display='none'; loadLists(); }
+  else alert('Login failed');
+});
+if (adminToken) { document.getElementById('adminArea').style.display='block'; document.getElementById('loginBox').style.display='none'; loadLists(); }
+
+// Upload quiz
+document.getElementById('uploadQuizBtn').addEventListener('click', async ()=>{
+  const jsonText = document.getElementById('quizJson').value.trim();
+  const fileInput = document.getElementById('quizFile');
+  setMsg('quizMsg','Uploading...');
+  try {
+    if (jsonText) {
+      const parsed = JSON.parse(jsonText);
+      const res = await apiFetch('/api/upload/quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(parsed) });
+      setMsg('quizMsg','Uploaded JSON quiz.');
+    } else if (fileInput.files.length) {
+      const fd = new FormData();
+      fd.append('quizFile', fileInput.files[0]);
+      const res = await fetch('/api/upload/quiz', { method:'POST', headers: adminToken? {'x-admin-token': adminToken}: {}, body: fd });
+      const data = await res.json();
+      setMsg('quizMsg', data.success? 'File uploaded.' : 'Upload failed', !!data.success);
+    } else setMsg('quizMsg','Provide JSON or file', false);
+  } catch(e){ setMsg('quizMsg','Error: '+e.message, false); }
+});
+
+// Upload notes
+document.getElementById('uploadNoteBtn').addEventListener('click', async ()=>{
+  const fi = document.getElementById('noteFile');
+  if (!fi.files.length) return setMsg('noteMsg','Select a file', false);
+  const fd = new FormData(); fd.append('noteFile', fi.files[0]);
+  setMsg('noteMsg','Uploading...');
+  const res = await fetch('/api/upload/notes', { method:'POST', headers: adminToken? {'x-admin-token': adminToken}: {}, body: fd });
+  const data = await res.json();
+  setMsg('noteMsg', data.success? 'Note uploaded.' : 'Upload failed', !!data.success);
+});
+
+// Upload gallery
+document.getElementById('uploadGalleryBtn').addEventListener('click', async ()=>{
+  const files = document.getElementById('galleryFiles').files;
+  if (!files.length) return setMsg('galleryMsg','Select images', false);
+  const fd = new FormData();
+  for (let i=0;i<files.length;i++) fd.append('galleryFiles', files[i]);
+  setMsg('galleryMsg','Uploading...');
+  const res = await fetch('/api/upload/gallery', { method:'POST', headers: adminToken? {'x-admin-token': adminToken}: {}, body: fd });
+  const data = await res.json();
+  setMsg('galleryMsg', data.success? 'Images uploaded.' : 'Upload failed', !!data.success);
+});
+
+// Upload testimonial
+document.getElementById('uploadTestimonialBtn').addEventListener('click', async ()=>{
+  const name = document.getElementById('testimonialName').value;
+  const text = document.getElementById('testimonialText').value;
+  const img = document.getElementById('testimonialImage').files[0];
+  const fd = new FormData();
+  fd.append('name', name); fd.append('text', text);
+  if (img) fd.append('image', img);
+  setMsg('testimonialMsg','Uploading...');
+  const res = await fetch('/api/upload/testimonial', { method:'POST', headers: adminToken? {'x-admin-token': adminToken}: {}, body: fd });
+  const data = await res.json();
+  setMsg('testimonialMsg', data.success? 'Testimonial uploaded.' : 'Upload failed', !!data.success);
+});
+
+// Enhanced loadLists with delete buttons and deleteItem
+async function deleteItem(type, filename) {
+  if (!confirm('Are you sure you want to delete ' + filename + '?')) return;
+  try {
+    const res = await fetch('/api/admin/delete', {
+      method: 'DELETE',
+      headers: {'Content-Type':'application/json', 'x-admin-token': adminToken},
+      body: JSON.stringify({ type, filename })
+    });
+    const data = await res.json();
+    if (data.success) {
+      alert('Deleted: ' + filename);
+      loadLists();
+    } else {
+      alert('Delete failed: ' + (data.error || JSON.stringify(data)));
+    }
+  } catch (e) {
+    alert('Error deleting: ' + e.message);
+  }
+}
+
+async function loadLists(){
+  const listsDiv = document.getElementById('lists');
+  listsDiv.innerHTML = '<em>Loading...</em>';
+  try {
+    const [gals, notes, quizzes, tests] = await Promise.all([
+      fetch('/api/gallery').then(r=>r.json()),
+      fetch('/api/notes').then(r=>r.json()),
+      fetch('/api/quizzes').then(r=>r.json()),
+      fetch('/api/testimonials').then(r=>r.json())
+    ]);
+    let html = '<h6>Gallery</h6>';
+    html += '<div class="d-flex gap-2 flex-wrap mb-3">';
+    gals.forEach(it=> {
+      html += `<div class="text-center" style="width:120px">
+        <img src="${it.url}" style="width:100px;height:80px;object-fit:cover;border-radius:6px"/>
+        <div style="font-size:11px;word-break:break-all">${it.filename}</div>
+        <button class="btn btn-sm btn-outline-danger mt-1" onclick="deleteItem('gallery','${it.filename}')">Delete</button>
+      </div>`;
+    });
+    html += '</div>';
+
+    html += '<h6>Notes</h6><ul class="list-group mb-3">';
+    notes.forEach(n=> html += `<li class="list-group-item d-flex justify-content-between align-items-center"><a href="${n.url}" target="_blank">${n.filename}</a><button class="btn btn-sm btn-outline-danger" onclick="deleteItem('notes','${n.filename}')">Delete</button></li>`);
+    html += '</ul>';
+
+    html += '<h6>Quizzes</h6><ul class="list-group mb-3">';
+    quizzes.forEach(q=> html += `<li class="list-group-item d-flex justify-content-between align-items-center"><a href="${q.url}" target="_blank">${q.filename}</a><button class="btn btn-sm btn-outline-danger" onclick="deleteItem('quizzes','${q.filename}')">Delete</button></li>`);
+    html += '</ul>';
+
+    html += '<h6>Testimonials</h6><ul class="list-group">';
+    tests.forEach(t=> {
+      const id = t.id || t.filename || '';
+      html += `<li class="list-group-item">
+        <div class="d-flex align-items-start gap-3">
+          ${t.image? '<img src="'+t.image+'" style="width:80px;height:60px;object-fit:cover;border-radius:6px"/>':''}
+          <div style="flex:1"><strong>${t.name}</strong><p style="margin:0">${t.text}</p></div>
+          <div><button class="btn btn-sm btn-outline-danger" onclick="deleteItem('testimonials', '${id}')">Delete</button></div>
+        </div>
+      </li>`;
+    });
+    html += '</ul>';
+
+    listsDiv.innerHTML = html;
+  } catch(e){ listsDiv.innerHTML = '<div class="text-danger">Failed to load lists</div>'; console.error(e); }
+}
+
+document.getElementById('refreshContent').addEventListener('click', loadLists);
+
+// Logout
+document.getElementById('logoutBtn').addEventListener('click', function(){
+  localStorage.removeItem('adminToken');
+  adminToken = null;
+  document.getElementById('adminArea').style.display='none';
+  document.getElementById('loginBox').style.display='block';
+  alert('Logged out');
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

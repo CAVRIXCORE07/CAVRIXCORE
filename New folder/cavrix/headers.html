@@ -1,0 +1,23 @@
+/*
+  # Security hardening
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=(), fullscreen=(self)
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-site
+
+  # HSTS (enable only when using custom domain with valid HTTPS)
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+  # Caching defaults (override per-path below)
+  Cache-Control: public, max-age=3600
+
+  # CORS for same-origin by default (override for APIs/assets if needed)
+  Access-Control-Allow-Origin: https://YOUR-DOMAIN.example
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Access-Control-Allow-Headers: Content-Type
+
+  # Compression hints (Netlify auto-serves gzip/brotli if available)
+  Vary: Accept-Encoding

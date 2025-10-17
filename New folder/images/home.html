@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S.sadaf Tuition Classes</title><link rel="stylesheet" href="style.css"></head>
+<body>
+
+<header>
+  <div class="container" style="display:flex;align-items:center;gap:12px">
+    <div class="brand-row">
+      <div style="display:flex;flex-direction:column">
+        <div class="brand-title">S.sadaf Tuition Classes</div>
+        <div class="brand-tag">Quality Education Centre</div>
+      </div>
+    </div>
+    <nav style="margin-left:auto">
+      <ul>
+        <li style="display:inline"><a href="home.html">Home</a></li>
+        <li style="display:inline"><a href="courses_page.html">Courses</a></li>
+        <li style="display:inline"><a href="quiz.html">Quiz</a></li>
+        <li style="display:inline"><a href="grab_notes.html">Grab Notes</a></li>
+        <li style="display:inline"><a href="gallery.html">Gallery</a></li>
+        <li style="display:inline"><a href="testimonials.html">Testimonials</a></li>
+        <li style="display:inline"><a href="about_us.html">About Us</a></li>
+        <li style="display:inline"><a href="contact_us.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero fade-in" data-animate>
+    <div class="hero-left">
+      <h1 style="margin:0;font-size:28px" class="brand-title">S.sadaf Tuition Classes</h1>
+      <div class="brand-tag">Quality Education Centre</div>
+      <p class="typewriter">Trusted tuition — mentoring, practice and results.</p>
+      <div style="margin-top:14px">
+        <a class="btn-primary" href="courses_page.html">Explore Courses</a>
+        <a class="enroll-btn" href="https://wa.me/919784071995?text=Hello%2C%20I%20would%20like%20to%20enroll%20in%20the%20courses" style="margin-left:12px">Enroll Now</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="assets/photo6.svg" alt="Students" style="width:100%;border-radius:10px;box-shadow:0 10px 30px rgba(2,6,23,0.06)">
+    </div>
+  </section>
+
+  <section class="why fade-in" data-animate>
+    <h2>Why Choose Us?</h2>
+    <p class="intro">At S. Sadaf Tuition Classes, we don’t just teach—we mentor, inspire, and build results. For over a decade, we’ve been the most trusted choice for students and parents in Amritpuri.</p>
+    <div class="cards-grid">
+      <div class="card-why"><div class="check">✔</div><div><strong>Experienced & Qualified Faculty</strong><div>Learn from subject experts with strong academic backgrounds.</div></div></div>
+      <div class="card-why"><div class="check">✔</div><div><strong>Comprehensive Coverage</strong><div>From Class 1 to 12 (CBSE | RBSE | ICSE) and UG Courses (Science, Commerce, Arts).</div></div></div>
+      <div class="card-why"><div class="check">✔</div><div><strong>Result-Oriented Approach</strong><div>Regular practice tests, doubt-solving sessions, and performance tracking.</div></div></div>
+      <div class="card-why"><div class="check">✔</div><div><strong>Competitive Exam Edge</strong><div>Specialized coaching for JEE (Mains), NEET UG, and CA Foundation.</div></div></div>
+      <div class="card-why"><div class="check">✔</div><div><strong>Personalized Learning</strong><div>Small batches for individual attention and concept clarity.</div></div></div>
+      <div class="card-why"><div class="check">✔</div><div><strong>Flexible & Affordable</strong><div>Quality education at fees that fit your budget, with timings that suit your schedule.</div></div></div>
+      <div class="card-why"><div class="check">✔</div><div><strong>Trusted for 10+ Years</strong><div>A legacy of success, excellence, and student achievements.</div></div></div>
+    </div>
+    <p style="margin-top:12px">✨ Because your success is our mission. Experience the difference with S. Sadaf Tuition Classes.</p>
+  </section>
+
+  <section class="fade-in" data-animate style="margin-top:20px">
+    <h3>Quick Courses</h3>
+    <div class="course-grid">
+      <div class="course-card"><h4>Class 10 - Science</h4><p class="course-meta">Physics, Chemistry & Biology</p><a class="enroll-btn" href="https://wa.me/919784071995?text=I%20want%20Class%2010%20Science">Enroll</a></div>
+      <div class="course-card"><h4>Class 10 - Mathematics</h4><p class="course-meta">Algebra, Geometry, Trigonometry</p><a class="enroll-btn" href="https://wa.me/919784071995?text=I%20want%20Class%2010%20Maths">Enroll</a></div>
+      <div class="course-card"><h4>JEE Foundation - Physics</h4><p class="course-meta">Conceptual & Problem Solving</p><a class="enroll-btn" href="https://wa.me/919784071995?text=I%20want%20JEE%20Physics">Enroll</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;justify-content:center;gap:12px;align-items:center">
+      <div>S.sadaf Tuition Classes • Quality Education Centre</div>
+    </div>
+    <div style="margin-top:8px">Email: <a href="mailto:s.sadaftuitionclasses.official@gmail.com">s.sadaftuitionclasses.official@gmail.com</a> • WhatsApp: <a href="https://wa.me/919784071995">+91 97840 71995</a></div>
+  </div>
+</footer>
+
+<a class="fab-wa" href="https://wa.me/919784071995?text=Hello%2C%20I%20would%20like%20to%20enroll" target="_blank">WhatsApp</a>
+
+<script src="main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(ent){ if(ent.isIntersecting){ ent.target.classList.add('visible'); obs.unobserve(ent.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('[data-animate]').forEach(function(el){ obs.observe(el); });
+
+  // typewriter
+  document.querySelectorAll('.typewriter').forEach(function(el){
+    var text = el.textContent; el.textContent=''; var i=0; var id = setInterval(function(){ el.textContent += text.charAt(i)||''; i++; if(i>text.length){ clearInterval(id); el.style.borderRight='none'; } }, 30);
+  });
+});
+</script>
+</body>
+</html>

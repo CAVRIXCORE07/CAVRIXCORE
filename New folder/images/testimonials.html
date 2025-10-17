@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testimonials</title><link rel="stylesheet" href="style.css"></head><body>
+<header>
+  <div class="container" style="display:flex;align-items:center;gap:12px">
+    <div class="brand-row">
+      <div style="display:flex;flex-direction:column">
+        <div class="brand-title">S.sadaf Tuition Classes</div>
+        <div class="brand-tag">Quality Education Centre</div>
+      </div>
+    </div>
+    <nav style="margin-left:auto">
+      <ul>
+        <li style="display:inline"><a href="home.html">Home</a></li>
+        <li style="display:inline"><a href="courses_page.html">Courses</a></li>
+        <li style="display:inline"><a href="quiz.html">Quiz</a></li>
+        <li style="display:inline"><a href="grab_notes.html">Grab Notes</a></li>
+        <li style="display:inline"><a href="gallery.html">Gallery</a></li>
+        <li style="display:inline"><a href="testimonials.html">Testimonials</a></li>
+        <li style="display:inline"><a href="about_us.html">About Us</a></li>
+        <li style="display:inline"><a href="contact_us.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="container"><h2>What Students Say</h2><div id="test-list" style="display:flex;gap:12px;flex-direction:column"></div></main><footer class="footer">© 2025 S.sadaf Tuition Classes</footer><script src="testimonials_data.js"></script><script>document.addEventListener("DOMContentLoaded", function(){ var list = document.getElementById("test-list"); testimonials.forEach(function(t){ var div = document.createElement("div"); div.className="testimonial fade-in"; div.setAttribute("data-animate",""); div.innerHTML = "<img src=+t.photo+><div><strong>"+t.name+" ("+t.class+")</strong><div style="margin-top:6px">"+t.quote+"</div></div>"; list.appendChild(div); }); var obs = new IntersectionObserver(function(entries){ entries.forEach(function(ent){ if(ent.isIntersecting){ ent.target.classList.add("visible"); obs.unobserve(ent.target); } }); }, {threshold:0.08}); document.querySelectorAll("[data-animate]").forEach(function(el){ obs.observe(el); }); });</script></body></html>

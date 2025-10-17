@@ -1,0 +1,90 @@
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #121212, #1e1e1e);
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+a { text-decoration: none; color: #4fc3f7; transition: 0.3s; }
+a:hover { color: #ff9800; }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: #1c1c1c;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+header img.logo { height: 60px; transition: transform 0.3s; }
+header img.logo:hover { transform: scale(1.05); }
+nav a { margin: 0 20px; font-weight: 600; }
+/* Hero Section */
+.home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px;
+}
+.hero-text h1 { font-size: 3rem; color: #4fc3f7; margin-bottom: 20px; }
+.hero-text p { font-size: 1.5rem; color: #b0b0b0; margin-bottom: 30px; }
+.cta-button {
+    padding: 15px 35px;
+    font-weight: 600;
+    border-radius: 8px;
+    background: #4fc3f7;
+    color: #121212;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+.cta-button:hover { background: #ff9800; }
+/* Typewriter Effect */
+.typewriter {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #ff9800;
+  border-right: 2px solid #ff9800;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.slogans ul { list-style-type: none; padding: 0; }
+.slogans li { font-size: 1.2rem; margin: 10px 0; color: #b0b0b0; position: relative; padding-left: 25px; }
+.slogans li::before { content: '✔'; position: absolute; left: 0; color: #4fc3f7; }
+.course-card {
+    background: #1e1e1e;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(30px);
+}
+.course-card h3 { color: #4fc3f7; margin-bottom: 10px; }
+.course-card p { color: #b0b0b0; }
+.course-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #4fc3f7;
+    color: #121212;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.course-card a:hover { background: #ff9800; }
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: #1c1c1c;
+    color: #b0b0b0;
+}
+footer .socials a { margin: 0 10px; color: #4fc3f7; font-weight: bold; }
+footer .socials a:hover { color: #ff9800; transform: scale(1.1); }
+.course-card.show { opacity: 1; transform: translateY(0); }

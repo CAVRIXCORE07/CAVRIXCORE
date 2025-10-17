@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CavrixCore — Precision. Intelligence. Design</title>
+  <meta name="description" content="CavrixCore — Futuristic AI-driven design studio with 3D interactive globe and cinematic visuals." />
+  <link rel="stylesheet" href="v4.3.3-style.css" />
+  <link rel="icon" href="assets/favicon.svg" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner container">
+      <div class="brand">
+        <div class="logo-slot">CVX</div>
+        <div>
+          <div style="font-weight:800">CavrixCore</div>
+          <div style="font-size:12px;color:rgba(230,240,255,0.7)">Precision · Intelligence · Design</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a class="btn accent" href="#contact">Contact</a>
+        <button id="theme-toggle" class="btn" title="Toggle theme">🌗</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="hero-grid container">
+        <div class="globe-wrap" aria-hidden="true">
+          <canvas id="globe-canvas"></canvas>
+          <div class="pulse-aura" aria-hidden="true"></div>
+          <noscript>
+            <div style="padding:40px;color:#fff;text-align:center;font-size:1.2rem;">
+              Enable JavaScript to view the interactive AI globe.
+            </div>
+          </noscript>
+        </div>
+
+        <div class="hero-content">
+          <h1 class="headline">Precision. Intelligence. Design — The Neural Future.</h1>
+          <p class="subhead">Where Artificial Intelligence meets Aesthetic Perfection. We design AI-first experiences with cinematic polish and human-centric engineering.</p>
+          <div class="hero-cta">
+            <a class="btn accent" href="#contact">Start a Project</a>
+            <a class="btn" href="#projects">Explore Work</a>
+          </div>
+          <div class="meta-stats" aria-hidden="true">
+            <div class="stat"><strong data-count="120">120</strong><span>Projects</span></div>
+            <div class="stat"><strong data-count="45">45</strong><span>Clients</span></div>
+            <div class="stat"><strong data-count="256">256</strong><span>AI Components</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section container">
+      <h2>Services</h2>
+      <p>We design and engineer AI-first digital products with cinematic user experiences.</p>
+      <div class="cards">
+        <div class="card"><h3>Design Systems</h3><p>Modular, scalable design language and components for product ecosystems.</p></div>
+        <div class="card"><h3>AI‑Driven UX</h3><p>Adaptive, personalized interfaces powered by machine intelligence.</p></div>
+        <div class="card"><h3>Performance Engineering</h3><p>Resilient and optimized web architectures for global scale.</p></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <h2>Selected Projects</h2>
+      <div class="projects-grid">
+        <div class="project"><div></div><h4>Interactive Product Showcase</h4></div>
+        <div class="project"><div></div><h4>AI Analytics Dashboard</h4></div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <div class="split">
+        <div><img src="assets/founder-fahad.svg" alt="Mohd Fahad" class="founder-img"></div>
+        <div>
+          <h2>About the Founder</h2>
+          <h3>Mohd Fahad</h3>
+          <p>A visionary technologist and creative engineer, Mohd Fahad leads CavrixCore’s mission to merge artificial intelligence with next-generation digital experiences. Having completed advanced AI and computational design studies through Harvard’s edX platform, he has developed expertise across machine learning, neural UX systems, and intelligent automation.</p>
+          <p><strong>Written & Engineered by CavrixCore AI Division</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>Contact</h2>
+      <p>Share a short brief and we will respond promptly.</p>
+      <form class="contact-form" name="contact" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact">
+        <input name="name" type="text" placeholder="Name" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <textarea name="message" placeholder="Brief description" rows="4" required></textarea>
+        <button class="btn accent" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© CavrixCore <span id="year"></span> — All rights reserved</div>
+      <div>Engineered for the Neural Future</div>
+    </div>
+  </footer>
+
+  <!-- ✅ Load Three.js CDN before site script -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <!-- ✅ Main globe and logic script -->
+  <script src="v4.3.3-script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

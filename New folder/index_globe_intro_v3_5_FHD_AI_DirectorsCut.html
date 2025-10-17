@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CavrixCore — FHD.AI Director's Cut</title>
+<meta name="description" content="CavrixCore — Futuristic AI-driven studio. FHD.AI Director's Cut with cinematic intro." />
+<link rel="icon" href="assets/favicon.svg" />
+<link rel="stylesheet" href="v4.3.3-style.css" />
+<style>
+/* Intro container styles (restored and robust) */
+#intro-sequence { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; flex-direction:column; background: radial-gradient(circle at 50% 40%, rgba(0,30,50,0.92), #010416 70%); pointer-events:none; }
+.intro-row{display:flex;gap:22px;align-items:center;justify-content:center;transform:translateY(0);}
+.intro-word{font-family: 'Outfit', system-ui, Arial; font-weight:900; letter-spacing:6px; text-transform:uppercase; opacity:0; transform:translateY(18px) scale(0.96); will-change:transform,opacity,filter;}
+.intro-cavrix{color:#00f6ff;font-size:3.0rem;text-shadow:0 8px 40px rgba(0,246,255,0.18);}
+.intro-core{color:#ffd880;font-size:3.0rem;text-shadow:0 8px 40px rgba(255,216,122,0.12);}
+@keyframes slideInLeft {0%{opacity:0;transform:translateX(-40px) translateY(18px) scale(.96);filter:blur(6px);}60%{opacity:1;transform:translateX(6px) translateY(0) scale(1.02);}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);}}
+@keyframes slideInRight{0%{opacity:0;transform:translateX(40px) translateY(18px) scale(.96);filter:blur(6px);}60%{opacity:1;transform:translateX(-6px) translateY(0) scale(1.02);}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);}}
+@keyframes mergePulse{0%{transform:scale(1);}40%{transform:scale(1.06);}100%{transform:scale(1);}}
+.intro-powered{margin-top:18px;font-family:Inter,system-ui;font-weight:700;font-size:1.4rem;color:rgba(255,216,122,0.95);opacity:0;transform:scale(.98);text-shadow:0 8px 30px rgba(255,216,122,0.12);pointer-events:none}
+.intro-powered span{color:#00f6ff;text-shadow:0 8px 40px rgba(0,246,255,0.18);display:inline-block}
+.ripple{position:absolute;width:520px;height:220px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.8);background:radial-gradient(circle at 50% 50%, rgba(0,246,255,0.10), rgba(255,216,122,0.06) 40%, transparent 60%);filter:blur(28px);}
+body.loaded #intro-sequence{opacity:0;transition:opacity .9s ease .3s;pointer-events:none}
+@media(max-width:900px){.intro-cavrix,.intro-core{font-size:2.0rem;letter-spacing:4px}.ripple{width:360px;height:160px}.intro-powered{font-size:1rem}}
+/* Ensure intro text visible even if font skins differ */
+.intro-word{opacity:1!important}
+</style>
+</head>
+<body class="theme-dark">
+<!-- Intro -->
+<div id="intro-sequence" aria-hidden="false">
+  <div class="ripple" id="intro-ripple" style="transform:scale(.8);opacity:0;"></div>
+  <div class="intro-row" id="intro-row">
+    <div class="intro-word intro-cavrix" id="intro-cavrix">Cavrix</div>
+    <div class="intro-word intro-core" id="intro-core">Core</div>
+  </div>
+  <div class="intro-powered" id="intro-powered">Powered by <span>FHD.AI</span></div>
+</div>
+
+<!-- NAV -->
+<header>
+  <div class="nav-inner container">
+    <div class="brand">
+      <div class="logo-slot">CVX</div>
+      <div style="line-height:1">
+        <div style="font-weight:800">CavrixCore</div>
+        <div style="font-size:12px;color:rgba(230,240,255,0.7)">Precision · Intelligence · Design</div>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a class="btn accent" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+  <section class="hero">
+    <div class="hero-grid container">
+      <div class="globe-wrap" aria-hidden="true">
+        <canvas id="globe-canvas"></canvas>
+        <div class="pulse-aura" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="headline">Precision. Intelligence. Design — The Neural Future.</h1>
+        <p class="subhead">Where Artificial Intelligence meets Aesthetic Perfection. We design AI-first experiences with cinematic polish and human-centric engineering.</p>
+        <div class="hero-cta">
+          <a class="btn accent" href="#contact">Start a Project</a>
+          <a class="btn" href="#projects">Explore Work</a>
+        </div>
+        <div class="meta-stats" aria-hidden="true">
+          <div class="stat"><strong data-count="120">120</strong><span>Projects</span></div>
+          <div class="stat"><strong data-count="45">45</strong><span>Clients</span></div>
+          <div class="stat"><strong data-count="256">256</strong><span>AI Components</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section container">
+    <h2 style="font-size:1.6rem;margin-bottom:8px">Services</h2>
+    <p style="color:rgba(230,240,255,0.8);margin-bottom:20px">We design and engineer AI-first digital products with cinematic user experiences.</p>
+    <div class="cards">
+      <div class="card"><h3>Design Systems</h3><p style="opacity:.9">Modular, scalable design language and components for product ecosystems.</p></div>
+      <div class="card"><h3>AI‑Driven UX</h3><p style="opacity:.9">Adaptive, personalized interfaces powered by machine intelligence.</p></div>
+      <div class="card"><h3>Performance Engineering</h3><p style="opacity:.9">Resilient and optimized web architectures for global scale.</p></div>
+    </div>
+  </section>
+
+  <section id="projects" class="section container">
+    <h2 style="font-size:1.6rem;margin-bottom:8px">Selected Projects</h2>
+    <div class="projects-grid">
+      <div class="project"><div style="flex:1"></div><h4 style="margin:8px 0 0">Interactive Product Showcase</h4></div>
+      <div class="project"><div style="flex:1"></div><h4 style="margin:8px 0 0">AI Analytics Dashboard</h4></div>
+    </div>
+  </section>
+
+  <!-- UPDATED ABOUT SECTION -->
+  <section id="about" class="section container">
+    <div class="split">
+      <div>
+        <img src="assets/founder-fahad.svg" alt="Mohd Fahad" class="founder-img">
+      </div>
+      <div>
+        <h2 style="font-size:1.6rem;margin-bottom:8px">About FHD.AI</h2>
+        <h3 style="margin:6px 0">Next‑Generation Artificial Intelligence Platform</h3>
+        <p style="opacity:.95">
+          <strong>FHD.AI</strong> is an advanced artificial intelligence company founded in <strong>2025</strong> by <strong>Mohd Fahad</strong>.
+          The platform combines neural intelligence, real‑time data learning, and generative UX to deliver production‑grade AI systems for enterprise and creative teams.
+        </p>
+        <p style="opacity:.95">
+          Built as a modular design and engineering framework, FHD.AI enables adaptive reasoning, intelligent automation, and scalable inference at global scale.
+          Our technology focuses on interpretability, low‑latency inference, and human‑centered collaboration to augment decision‑making across industries.
+        </p>
+        <p style="opacity:.95">
+          <strong>FHD.AI powers CavrixCore</strong> — the digital delivery arm that crafts cinematic web experiences, AI‑first interfaces, and resilient cloud systems.
+          Together, we bridge aesthetic excellence with algorithmic precision.
+        </p>
+        <h3 style="margin-top:12px">Founder — Mohd Fahad</h3>
+        <p style="opacity:.95">
+          <strong>Mohd Fahad</strong> is an AI systems architect and product visionary. With formal AI coursework from Harvard's edX and hands‑on expertise in neural UX,
+          Mohd leads FHD.AI with a mission to create elegant, reliable, and interpretable AI systems that empower human creativity.
+        </p>
+        <p style="margin-top:12px;font-weight:600">“We design systems that amplify human potential — where intelligence feels natural and accessibly powerful.”</p>
+        <p style="margin-top:10px;font-weight:700">© 2025 FHD.AI — Engineered by CavrixCore</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section container">
+    <h2 style="font-size:1.6rem;margin-bottom:8px">Contact</h2>
+    <p style="opacity:.85">Share a short brief and we will respond promptly.</p>
+    <form class="contact-form" name="contact" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="contact">
+      <input name="name" type="text" placeholder="Name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <textarea name="message" placeholder="Brief description" rows="4" required></textarea>
+      <div style="margin-top:8px"><button class="btn accent" type="submit">Send</button></div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div>© CavrixCore <span id="year"></span> — All rights reserved</div>
+    <div style="opacity:.8">Engineered for the Neural Future</div>
+  </div>
+</footer>
+
+<!-- Scripts: Three.js, globe logic, and audio-synced intro -->
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script defer src="v4.3.3-script.js"></script>
+<script>
+/* Final v3.5 sequence: restored intro + audio sync + safe fallback */
+(function(){
+  // Audio helpers (WebAudio)
+  let audioCtx = null;
+  function getAudioContext(){ if(audioCtx && audioCtx.state!=='closed') return audioCtx; const A = window.AudioContext||window.webkitAudioContext; audioCtx = new A(); return audioCtx; }
+  function playAmbient(hz=60,duration=6,volume=0.18){ try{ const ctx=getAudioContext(); const o=ctx.createOscillator(); const g=ctx.createGain(); o.type='sine'; o.frequency.value=hz; g.gain.value=0; o.connect(g); g.connect(ctx.destination); o.start(); g.gain.linearRampToValueAtTime(volume, ctx.currentTime+0.6); const lfo=ctx.createOscillator(); const lg=ctx.createGain(); lfo.type='sine'; lfo.frequency.value=0.08; lg.gain.value=6; lfo.connect(lg); lg.connect(o.frequency); lfo.start(); setTimeout(()=>{ g.gain.linearRampToValueAtTime(0, ctx.currentTime+0.8); o.stop(ctx.currentTime+0.9); lfo.stop(ctx.currentTime+0.9); }, duration*1000); return {o,g,lfo}; }catch(e){console.warn('audio err',e)} }
+  function playWhoosh(timeOffset=0,duration=350,volume=0.26){ try{ const ctx=getAudioContext(); const bufferSize = ctx.sampleRate*(duration/1000); const noiseBuffer = ctx.createBuffer(1,bufferSize,ctx.sampleRate); const output = noiseBuffer.getChannelData(0); for(let i=0;i<bufferSize;i++){ output[i] = (Math.random()*2-1)*(1 - i/bufferSize); } const src = ctx.createBufferSource(); src.buffer = noiseBuffer; const filt = ctx.createBiquadFilter(); filt.type='bandpass'; filt.frequency.value=1000; const g=ctx.createGain(); g.gain.value=volume; src.connect(filt); filt.connect(g); g.connect(ctx.destination); src.start(ctx.currentTime + (timeOffset/1000)); src.stop(ctx.currentTime + (timeOffset/1000) + (duration/1000)); return src; }catch(e){console.warn('whoosh err',e)} }
+  function playPulse(timeOffset=0,freq=440,length=0.5,volume=0.9){ try{ const ctx=getAudioContext(); const o=ctx.createOscillator(); const g=ctx.createGain(); o.type='sine'; o.frequency.value=freq; g.gain.value=0; o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + timeOffset); g.gain.linearRampToValueAtTime(volume*0.4, ctx.currentTime + timeOffset + 0.01); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + timeOffset + length); o.stop(ctx.currentTime + timeOffset + length + 0.02); return o; }catch(e){console.warn('pulse err',e)} }
+
+  // Visual + sound schedule
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const cav = document.getElementById('intro-cavrix');
+    const cor = document.getElementById('intro-core');
+    const powered = document.getElementById('intro-powered');
+    const ripple = document.getElementById('intro-ripple');
+
+    const tStart = 300;
+    const tCavIn = tStart + 100;
+    const tCoreIn = tStart + 900;
+    const tMergePulse = tStart + 2000;
+    const tPoweredIn = tStart + 2400;
+    const tHideIntro = tStart + 5200;
+
+    function ensureAudioThen(fn){
+      try{
+        const ctx = getAudioContext();
+        if(ctx.state === 'suspended'){
+          const resumeHandler = ()=>{ ctx.resume().then(()=>{ fn(); window.removeEventListener('pointerdown', resumeHandler); }); };
+          window.addEventListener('pointerdown', resumeHandler, {once:true});
+        } else { fn(); }
+      }catch(e){ console.warn('audio init failed',e); }
+    }
+
+    // schedule animations
+    setTimeout(()=>{ cav.style.animation = 'slideInLeft 900ms cubic-bezier(.2,.9,.2,1) forwards'; }, tCavIn);
+    setTimeout(()=>{ cor.style.animation = 'slideInRight 900ms cubic-bezier(.2,.9,.2,1) forwards'; }, tCoreIn);
+
+    // audio
+    ensureAudioThen(()=> playAmbient(60,6,0.22));
+    ensureAudioThen(()=> setTimeout(()=> playWhoosh(0,420,0.34), tCavIn));
+    ensureAudioThen(()=> setTimeout(()=> playWhoosh(200,420,0.30), tCoreIn));
+
+    // merge pulse
+    setTimeout(()=>{
+      const el = document.getElementById('intro-row');
+      el.style.animation = 'mergePulse 420ms ease forwards';
+      ripple.style.transition = 'opacity .6s ease, transform 700ms ease';
+      ripple.style.opacity = '1'; ripple.style.transform = 'scale(1.04)';
+      setTimeout(()=>{ ripple.style.opacity = '0'; ripple.style.transform = 'scale(1.2)'; }, 420);
+      ensureAudioThen(()=> playPulse(0,660,0.42,0.9));
+    }, tMergePulse);
+
+    // powered reveal
+    setTimeout(()=>{
+      powered.style.opacity = '1'; powered.style.transform = 'scale(1)';
+      ripple.style.transition = 'opacity .9s ease, transform 900ms ease';
+      ripple.style.opacity = '0.55'; ripple.style.transform = 'scale(1.06)';
+      setTimeout(()=>{ ripple.style.opacity = '0'; ripple.style.transform = 'scale(1.35)'; }, 900);
+      ensureAudioThen(()=> playPulse(0,480,0.85,0.85));
+    }, tPoweredIn);
+
+    // hide intro and show site
+    setTimeout(()=>{ document.body.classList.add('loaded'); }, tHideIntro);
+
+    // safety: ensure globe init if not present
+    setTimeout(()=>{ if(!window.__CAVRIX_GLOBE && typeof window.initVisuals === 'function'){ try{ window.initVisuals(); }catch(e){ console.warn(e); } } }, 2600);
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  });
+})(); // end IIFE
+</script>
+</body>
+</html>

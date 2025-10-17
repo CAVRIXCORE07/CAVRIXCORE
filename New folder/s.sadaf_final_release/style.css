@@ -1,0 +1,79 @@
+
+/* Modern kid-friendly theme */
+:root{
+  --primary: #4d79ff;
+  --accent: #ff7ab6;
+  --accent-2: #ffd166;
+  --muted:#6c757d;
+  --bg: linear-gradient(180deg, #f8fbff 0%, #fffaf6 100%);
+  --card:#ffffff;
+  --radius:14px;
+  --container-width:1100px;
+}
+*{box-sizing:border-box}
+body{
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background:var(--bg);
+  color:#1b1b1b;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:var(--primary)}
+a:hover{color:var(--accent)}
+.container{max-width:var(--container-width);padding:0 1rem}
+
+/* Navbar */
+.navbar-brand img{height:52px}
+.navbar{padding:0.75rem 0.75rem}
+
+/* Hero */
+.hero{
+  background: linear-gradient(135deg, rgba(77,121,255,0.08), rgba(255,122,182,0.06));
+  padding:3.5rem 1rem;
+  border-radius:18px;
+  margin:1.5rem 0;
+  position:relative;
+  overflow:visible;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  right:-40px;
+  top:-30px;
+  width:160px;height:160px;
+  background:radial-gradient(circle at 30% 30%, rgba(255,218,120,0.35), rgba(255,122,182,0.12));
+  border-radius:50%;
+  filter: blur(20px);
+  z-index:0;
+}
+.hero .hero-left{position:relative; z-index:1}
+
+/* Buttons */
+.btn-primary{
+  background: linear-gradient(90deg,var(--primary),var(--accent));
+  border:none;color:#fff;padding:0.6rem 1rem;border-radius:12px;
+  box-shadow: 0 10px 24px rgba(77,121,255,0.12);
+  transition: transform .15s;
+}
+.btn-primary:hover{transform: translateY(-6px) scale(1.02);box-shadow: 0 18px 36px rgba(255,122,182,0.12);}
+
+/* Cards */
+.card-why, .course-card{background:var(--card);border-radius:12px;padding:1rem;box-shadow:0 6px 16px rgba(20,20,30,0.04);}
+
+/* Director image */
+.director-section{display:flex;gap:1rem;align-items:center;margin-top:0.75rem;}
+.director-photo{width:160px;max-width:40%;height:auto;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);border:4px solid rgba(255,255,255,0.6);object-fit:cover;}
+@media (max-width:767px){.director-photo{width:120px;max-width:45%}}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;}
+.gallery-item img{width:100%;height:160px;object-fit:cover;border-radius:10px;}
+
+/* Course grid */
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+
+/* Footer */
+footer{font-size:0.95rem}
+
+/* Small helpers */
+.text-muted small{color:var(--muted)}

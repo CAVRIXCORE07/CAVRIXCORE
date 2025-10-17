@@ -1,0 +1,124 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to S. Sadaf Tuition Classes - Quality Education Centre">
+    <title>Home - S. Sadaf Tuition Classes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand-row">
+            <img src="assets/sadaf_logo.png" alt="S. Sadaf Tuition Classes Logo" class="brand-logo">
+            <h1 class="brand-title">S. Sadaf Tuition Classes</h1>
+            <span class="brand-tag">Quality Education Centre</span>
+        </div>
+        <div class="nav-toggle">☰</div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="courses_page.html">Courses</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="grab_notes.html">Grab Notes</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="about_us.html">About Us</a></li>
+                <li><a href="contact_us.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="hero">
+        <div class="hero-left">
+            <h1>S. Sadaf Tuition Classes</h1>
+            <h2>Quality Education Centre</h2>
+            <p class="typewriter">Trusted tuition — mentoring, practice and results.</p>
+            <a href="courses_page.html" class="btn-primary">Explore Courses</a>
+            <a href="https://wa.me/919784071995?text=Enroll%20Now" class="btn-primary">Enroll Now</a>
+        </div>
+        <div class="hero-right">
+            <!-- Add image or video here -->
+        </div>
+    </div>
+    <div class="container">
+        <h2>Why Choose Us?</h2>
+        <div class="why-grid">
+            <div class="card-why"><span class="check">✔</span> Experienced & Qualified Faculty</div>
+            <div class="card-why"><span class="check">✔</span> Comprehensive Coverage</div>
+            <div class="card-why"><span class="check">✔</span> Result-Oriented Approach</div>
+            <div class="card-why"><span class="check">✔</span> Competitive Exam Edge</div>
+            <div class="card-why"><span class="check">✔</span> Personalized Learning</div>
+            <div class="card-why"><span class="check">✔</span> Flexible & Affordable</div>
+            <div class="card-why"><span class="check">✔</span> Trusted for 10+ Years</div>
+        </div>
+        <h2>Quick Courses</h2>
+        <div class="course-grid">
+            <div class="course-card">
+                <h3>Class 10 - Science</h3>
+                <p>Physics, Chemistry & Biology</p>
+                <a href="https://wa.me/919784071995?text=Enroll%20in%20Class%2010%20Science" class="enroll-btn">Enroll</a>
+            </div>
+            <div class="course-card">
+                <h3>Class 10 - Mathematics</h3>
+                <p>Algebra, Geometry, Trigonometry</p>
+                <a href="https://wa.me/919784071995?text=Enroll%20in%20Class%2010%20Mathematics" class="enroll-btn">Enroll</a>
+            </div>
+            <div class="course-card">
+                <h3>JEE Foundation - Physics</h3>
+                <p>Conceptual & Problem Solving</p>
+                <a href="https://wa.me/919784071995?text=Enroll%20in%20JEE%20Physics" class="enroll-btn">Enroll</a>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <p>S. Sadaf Tuition Classes • Quality Education Centre</p>
+        <p>Email: s.sadaftuitionclasses.official@gmail.com • WhatsApp: +91 97840 71995</p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/share/1J6RCmjwt2/?mibextid=wwXIfr" class="social-icon fb" aria-label="Follow us on Facebook">Facebook</a>
+            <a href="https://www.instagram.com/s.sadaf_tuition_classes890?igsh=MXhhdm85bzltb2V1NA%3D%3D&utm_source=qr" class="social-icon insta" aria-label="Follow us on Instagram">Instagram</a>
+            <a href="https://youtube.com/@s.sadaftuitionclasses6455?si=JhRn4y26Wpd25_vB" class="social-icon yt" aria-label="Subscribe to our YouTube channel">YouTube</a>
+        </div>
+        <a href="https://wa.me/919784071995" class="fab-wa" aria-label="Contact us on WhatsApp">WhatsApp</a>
+    </footer>
+    <script src="main.js"></script>
+</body>
+</html>

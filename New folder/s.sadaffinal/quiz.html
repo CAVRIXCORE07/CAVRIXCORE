@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz - S Sadaf Institute</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.quiz-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.subject-list{display:flex;gap:8px;flex-wrap:wrap}
+.question{margin:12px 0}
+.option{display:block;margin:8px 0;padding:8px;border-radius:6px;border:1px solid #ddd;cursor:pointer}
+.option.selected{background:#f9f1d0}
+.result{padding:12px;margin-top:12px;border-radius:8px;background:#f3f3f3}
+.explanation{margin-top:8px;padding:10px;border-left:4px solid #f2c94c;background:#fff8e6}
+</style>
+</head>
+<body>
+  <header class="container brand"><h1>Quiz Bank</h1></header>
+  <main class="container">
+    <div class="quiz-controls">
+      <label for="subject-select">Choose subject:</label>
+      <select id="subject-select" aria-label="Subject select"></select>
+      <button id="start-btn" class="btn">Start Quiz</button>
+      <label style="margin-left:auto"><input type="checkbox" id="show-expl"> Show explanations</label>
+    </div>
+
+    <div id="quiz-area" class="card" aria-live="polite">
+      <p>Select a subject and click Start Quiz.</p>
+    </div>
+  </main>
+  <footer class="container">© 2025 S Sadaf Institute</footer>
+
+<script src="quiz_data.js"></script>
+<script>
+(function(){
+  const select = document.getElementById('subject-select');
+  const startBtn = document.getElementById('start-btn');
+  const area = document.getElementById('quiz-area');
+  const showExpl = document.getElementById('show-expl');
+
+  // build subject list
+  const subjects = [...new Set(quizData.map(q=>q.subject))].sort();
+  subjects.forEach(s=>{
+    const opt = document.createElement('option');
+    opt.value = s; opt.textContent = s;
+    select.appendChild(opt);
+  });
+
+  function startQuiz(){
+    const subj = select.value;
+    const pool = quizData.filter(q=>q.subject===subj);
+    if(!pool.length){ area.innerHTML = '<p>No questions for this subject.</p>'; return; }
+    const shuffled = pool.sort(()=>0.5-Math.random());
+    const questions = shuffled.slice(0, Math.min(30, shuffled.length));
+    let index = 0;
+    area.innerHTML='';
+    const qwrap = document.createElement('div');
+    const nav = document.createElement('div');
+    nav.style.display='flex'; nav.style.gap='8px'; nav.style.marginTop='12px';
+    const prevBtn = document.createElement('button'); prevBtn.textContent='Previous'; prevBtn.className='btn';
+    const nextBtn = document.createElement('button'); nextBtn.textContent='Next'; nextBtn.className='btn';
+    const submitBtn = document.createElement('button'); submitBtn.textContent='Submit Quiz'; submitBtn.className='btn';
+    nav.appendChild(prevBtn); nav.appendChild(nextBtn); nav.appendChild(submitBtn);
+    area.appendChild(qwrap); area.appendChild(nav);
+
+    const userAnswers = new Array(questions.length).fill(null);
+    function renderQuestion(i){
+      qwrap.innerHTML='';
+      const q = questions[i];
+      const h = document.createElement('div');
+      h.innerHTML = `<div class="question"><strong>Q${i+1}.</strong> ${q.q}</div>`;
+      qwrap.appendChild(h);
+      q.options.forEach((opt, idx)=>{
+        const b = document.createElement('button');
+        b.className='option';
+        b.type='button';
+        b.innerText = String.fromCharCode(65+idx)+'. '+opt;
+        if(userAnswers[i]===idx) b.classList.add('selected');
+        b.addEventListener('click', ()=>{
+          userAnswers[i]=idx;
+          Array.from(qwrap.querySelectorAll('.option')).forEach(el=>el.classList.remove('selected'));
+          b.classList.add('selected');
+        });
+        qwrap.appendChild(b);
+      });
+      const prog = document.createElement('div');
+      prog.style.marginTop='8px';
+      prog.textContent = `Question ${i+1} of ${questions.length}`;
+      qwrap.appendChild(prog);
+      if(showExpl.checked && userAnswers[i] !== null){
+        const expl = document.createElement('div');
+        expl.className='explanation';
+        expl.innerHTML = `<strong>Your answer:</strong> ${q.options[userAnswers[i]] || '—'}<br><strong>Correct answer:</strong> ${q.answer}<br><div style="margin-top:6px">${q.explanation||''}</div>`;
+        qwrap.appendChild(expl);
+      }
+    }
+
+    prevBtn.addEventListener('click', ()=>{ if(index>0){ index--; renderQuestion(index); } });
+    nextBtn.addEventListener('click', ()=>{ if(index<questions.length-1){ index++; renderQuestion(index); } });
+    submitBtn.addEventListener('click', ()=>{
+      let correct=0;
+      const details = [];
+      questions.forEach((q, idx)=>{
+        const user = userAnswers[idx];
+        if(user!==null && q.options[user]===q.answer) correct++;
+        details.push({q:q.q, selected: user!==null? q.options[user] : null, correct: q.answer, explanation: q.explanation});
+      });
+      area.innerHTML = `<div class="result"><h3>Results</h3><p>Score: ${correct} out of ${questions.length}</p></div>`;
+      const list = document.createElement('div');
+      details.forEach((d, i)=>{
+        const el = document.createElement('div');
+        el.style.borderTop='1px solid #eee'; el.style.padding='8px 0';
+        el.innerHTML = `<strong>Q${i+1}.</strong> ${d.q}<br><strong>Your answer:</strong> ${d.selected||'No answer'}<br><strong>Correct:</strong> ${d.correct}<div class="explanation">${d.explanation||''}</div>`;
+        list.appendChild(el);
+      });
+      area.appendChild(list);
+      const again = document.createElement('button');
+      again.className='btn'; again.textContent='Back to Subject';
+      again.addEventListener('click', ()=>{ area.innerHTML = '<p>Select a subject and click Start Quiz.</p>'; });
+      area.appendChild(again);
+    });
+
+    renderQuestion(index);
+  }
+
+  startBtn.addEventListener('click', startQuiz);
+})();
+</script>
+</body>
+</html>

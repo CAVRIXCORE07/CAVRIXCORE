@@ -1,0 +1,1 @@
+const notesData=[]; // Admin uploaded notes will be added here

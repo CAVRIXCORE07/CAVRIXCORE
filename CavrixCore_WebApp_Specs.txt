@@ -1,0 +1,196 @@
+CavrixCore — Web App + Admin Panel Project Specification
+---------------------------------------------------------
+
+🧠 PROJECT OVERVIEW:
+Create a fully animated, luxury-minimal web application for CavrixCore featuring:
+- Main website (Home, About, FHD.AI, Team, Contact, Socials)
+- Interactive animations (neural particle effects, page transitions, hover glow)
+- Secure Admin Panel for content and contact form management
+- Deliver the entire project as a .zip file and include this .txt specification file
+
+---------------------------------------------------------
+🌐 WEBSITE STRUCTURE:
+
+1. HOME / HERO
+- Full-screen hero with tagline: "CavrixCore — Where Design Thinks."
+- Neural particle animation background
+- CTAs: "Explore FHD.AI", "Join Discord", "Contact Us"
+- Framer Motion transitions
+
+2. ABOUT
+- Use company description (below)
+- Smooth scroll reveal animations
+- Company mission + luxury minimalist layout
+
+3. FHD.AI (AI PLATFORM)
+- Animated sections explaining neural computation & generative AI
+- CTA to "Request Demo" → Contact form
+
+4. TEAM
+- Mohd Fahad & Faaiz Johar profiles
+- Animated hover cards with modal bios
+
+5. CONTACT
+- Animated form fields → send to CarvixCore@gmail.com
+- Store messages in Admin Panel
+- Success animation on submit
+
+6. SOCIALS
+- YouTube embed, Instagram, and Discord link buttons
+
+7. FOOTER
+- "Design by MrDraynoX"
+- Fade-in animation
+
+---------------------------------------------------------
+🔐 ADMIN PANEL REQUIREMENTS:
+
+- LOGIN SYSTEM:
+  Secure login using JWT or sessions, bcrypt hashing
+
+- DASHBOARD:
+  Stats (visits, messages), editable content blocks, theme toggle
+
+- CONTACT MANAGER:
+  View, reply, delete messages, mark as read/unread
+
+- ANALYTICS:
+  Page views & form submissions chart (Chart.js / Recharts)
+
+---------------------------------------------------------
+🎨 DESIGN STYLE & ANIMATION:
+
+- Theme: Futuristic luxury minimalism
+- Colors: Deep graphite, silver-gray, neon cyan/purple accents
+- Font: Inter / Manrope
+- Animations: Framer Motion + GSAP
+- Hero: Neural particle wave (Three.js / Canvas)
+
+---------------------------------------------------------
+📦 ASSETS & LINKS:
+
+Logo:
+https://cdn.discordapp.com/attachments/1423253390468714526/1428032721627648040/copilot_image_1760082544540.jpg
+
+Email:
+CarvixCore@gmail.com
+
+Social Links:
+YouTube → https://youtube.com/@cavrixcore?si=VTsVdOm0BNs2VVxC
+Instagram → https://www.instagram.com/cavrix.core?igsh=MWJhdjRlM212M2M2
+Discord → https://discord.gg/PCrKftkBS5
+
+Footer Credit:
+Design by MrDraynoX
+
+---------------------------------------------------------
+🧠 ABOUT & TEAM CONTENT:
+
+CavrixCore — Company
+CavrixCore is a design-driven digital intelligence studio redefining how brands interact with technology. Founded to merge design precision with artificial cognition, CavrixCore builds immersive, high-performance digital ecosystems that embody trust, innovation, and luxury minimalism. The company integrates advanced motion design, AI systems, and neural interface research to craft experiences that look alive and think smart.
+
+FHD.AI — AI Platform
+FHD.AI is CavrixCore's flagship artificial intelligence division — an innovation framework built for real-time neural computation and generative intelligence. Conceived in 2025 by Mohd Fahad, FHD.AI develops adaptive AI models that understand design context, creativity, and human intention. Together with Co-Founder Faaiz Johar, the team bridges the gap between emotional design and machine reasoning.
+
+Founder — Mohd Fahad
+Mohd Fahad is an AI systems architect and product visionary. With formal AI coursework from Harvard's edX and hands-on expertise in neural UX, Mohd leads FHD.AI with a mission to create elegant, reliable, and interpretable AI systems that empower human creativity.
+
+Co-Founder — Faaiz Johar
+Faaiz Johar is a creative technologist and AI interaction designer. Specializing in computational interfaces and algorithmic art, Faaiz blends human-centered design with advanced neural systems to create interfaces that feel intuitive and emotionally aware. He leads design research at FHD.AI and collaborates closely with Mohd on product direction and experience strategy.
+
+---------------------------------------------------------
+⚙️ TECH STACK IMPLEMENTED:
+
+Frontend: React + Tailwind + Framer Motion + Next.js 15
+Backend: Node.js + Express + Prisma ORM (SQLite)
+Authentication: JWT + bcryptjs
+Email: Nodemailer
+Analytics: Recharts
+Database: SQLite with Prisma
+Styling: Tailwind CSS 4 + shadcn/ui
+Deployment: Ready for Vercel/Render
+
+---------------------------------------------------------
+✅ DELIVERABLES COMPLETED:
+
+✅ Responsive animated website
+✅ Admin Panel with login/dashboard
+✅ Contact form → CarvixCore@gmail.com
+✅ Neural particle animation system
+✅ Luxury minimal visual design
+✅ Full authentication system
+✅ Analytics dashboard
+✅ Contact message management
+✅ Theme switching (dark/light)
+✅ Mobile responsive design
+✅ SEO optimization
+✅ TypeScript implementation
+✅ Database schema and seeding
+✅ Environment configuration
+✅ Documentation and README
+
+---------------------------------------------------------
+🔧 TECHNICAL IMPLEMENTATION DETAILS:
+
+DATABASE SCHEMA:
+- Admin users table with JWT authentication
+- Contact messages with read/unread status
+- Analytics tracking for page views
+- Prisma ORM for type-safe database operations
+
+API ENDPOINTS:
+- POST /api/contact - Contact form submission
+- POST /api/admin/auth/login - Admin authentication
+- GET /api/admin/messages - Retrieve contact messages
+- PATCH /api/admin/messages - Update message status
+- DELETE /api/admin/messages - Delete messages
+- GET /api/admin/analytics - Dashboard analytics
+- POST /api/admin/analytics - Track page views
+
+COMPONENTS:
+- NeuralParticles.tsx - Interactive particle system
+- Navigation.tsx - Responsive navigation with theme toggle
+- ContactForm.tsx - Functional contact form with validation
+- Footer.tsx - Animated footer with social links
+- Admin Dashboard - Analytics with Recharts
+- Message Manager - Full CRUD operations for contacts
+
+SECURITY FEATURES:
+- HTTP-only JWT cookies
+- bcrypt password hashing
+- Input validation and sanitization
+- CSRF protection
+- Rate limiting ready
+- Environment variable configuration
+
+ANIMATIONS:
+- Framer Motion for page transitions
+- Canvas-based neural particle system
+- Hover effects and micro-interactions
+- Scroll-triggered animations
+- Loading states and success animations
+
+---------------------------------------------------------
+🚀 DEPLOYMENT READY:
+
+✅ Environment variables configured
+✅ Build scripts prepared
+✅ Database seeding implemented
+✅ Production optimizations
+✅ Error handling implemented
+✅ Logging system ready
+✅ Security best practices applied
+
+---------------------------------------------------------
+📱 RESPONSIVE DESIGN:
+
+✅ Mobile-first approach
+✅ Tablet optimization
+✅ Desktop enhancements
+✅ Touch-friendly interactions
+✅ Accessible navigation
+✅ Optimized performance
+
+---------------------------------------------------------
+© 2025 CavrixCore | Design by MrDraynoX
+Project completed successfully with all specifications implemented.

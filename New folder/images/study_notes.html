@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Study Notes</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <header class="container brand"><h1>Study Notes</h1></header>
+  <main class="container">
+    <div id="notes-list" class="course-grid"></div>
+  </main>
+  <footer class="container">© 2025 S Sadaf Institute</footer>
+  <script src="notes_data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const container = document.getElementById('notes-list');
+      if(window.notesData && Array.isArray(notesData) && notesData.length){
+        notesData.forEach(n=>{
+          const d = document.createElement('div');
+          d.className='course-card fade-in'; d.setAttribute('data-animate','');
+          d.innerHTML = `<h4 class="course-title">${n.title||'Untitled'}</h4><p class="course-meta">${n.description||''}</p><a class="btn" href="${n.link||'#'}" target="_blank">Download</a>`;
+          container.appendChild(d);
+        });
+      } else {
+        container.innerHTML = '<p class="card">No notes uploaded yet.</p>';
+      }
+      const obs = new IntersectionObserver(entries=>{
+        entries.forEach(ent=>{ if(ent.isIntersecting){ ent.target.classList.add('visible'); obs.unobserve(ent.target); } });
+      }, {threshold:0.08});
+      document.querySelectorAll('[data-animate]').forEach(el=>obs.observe(el));
+    });
+  </script>
+</body>
+</html>
